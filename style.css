@@ -1,0 +1,365 @@
+  :root {
+            --primary-color: #00ff99;
+            --secondary-color: #6c63ff;
+            --bg-color: #121212;
+            --card-bg: rgba(30, 30, 30, 0.8);
+            --text-color: #fff;
+            --gradient-start: #6c63ff;
+            --gradient-end: #00ff99;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+            overflow: auto;
+        }
+
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #121212, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .background-animation::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(108, 99, 255, 0.15) 2%, transparent 20%),
+                radial-gradient(circle at 75% 75%, rgba(0, 255, 153, 0.15) 2%, transparent 20%);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 30px 30px, 30px 30px; }
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 1200px;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--gradient-start), var(--gradient-end));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+            box-shadow: 0 0 25px rgba(108, 99, 255, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 25px rgba(108, 99, 255, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 35px rgba(108, 99, 255, 0.7); }
+            100% { transform: scale(1); box-shadow: 0 0 25px rgba(108, 99, 255, 0.5); }
+        }
+
+        .brand-name {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .animated-title {
+            margin-bottom: 30px;
+            color: var(--text-color);
+            font-size: 2rem;
+            padding: 0 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .typing-animation {
+            position: relative;
+            margin-left: 10px;
+            color: var(--primary-color);
+        }
+
+        .typing-animation::after {
+            content: "under developing";
+            animation: typing 3.5s steps(16, end) infinite, blink 0.7s step-end infinite;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        @keyframes typing {
+            0% { width: 0; }
+            50% { width: 100%; }
+            90% { width: 100%; }
+            100% { width: 0; }
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--primary-color); }
+        }
+
+        .counter {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            width: 100%;
+            margin: 0 auto;
+            max-width: 1000px;
+        }
+
+        .counter div {
+            background: var(--card-bg);
+            padding: 20px 10px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 255, 153, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .counter div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px var(--primary-color);
+        }
+
+        .counter span {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(0, 255, 153, 0.5);
+        }
+
+        .counter p {
+            margin: 0;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9rem;
+            background: rgba(30, 30, 30, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ለትናንሽ ስክሪኖች ማስተካከያ */
+        @media (max-width: 768px) {
+            .container {
+                min-height: auto;
+                padding: 15px 0;
+            }
+            
+            .animated-title {
+                font-size: 1.7rem;
+                margin-bottom: 20px;
+            }
+            
+            .brand-name {
+                font-size: 1.7rem;
+            }
+            
+            .logo-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+            
+            .counter {
+                gap: 12px;
+            }
+            
+            .counter div {
+                padding: 15px 8px;
+            }
+            
+            .counter span {
+                font-size: 1.8rem;
+            }
+            
+            .counter p {
+                font-size: 1rem;
+            }
+            
+            .animated-title {
+                flex-direction: column;
+            }
+            
+            .typing-animation {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            
+            .footer {
+                margin-top: 25px;
+                padding: 12px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .animated-title {
+                font-size: 1.5rem;
+            }
+            
+            .counter {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .counter span {
+                font-size: 1.6rem;
+            }
+            
+            .counter p {
+                font-size: 0.9rem;
+            }
+            
+            .brand-name {
+                font-size: 1.5rem;
+            }
+            
+            .logo-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+            
+            .footer {
+                margin-top: 20px;
+                padding: 10px;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-height: 700px) and (orientation: landscape) {
+            .container {
+                min-height: auto;
+                padding: 10px 0;
+            }
+            
+            .brand-logo {
+                margin-bottom: 15px;
+            }
+            
+            .logo-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+                margin-bottom: 10px;
+            }
+            
+            .brand-name {
+                font-size: 1.5rem;
+            }
+            
+            .animated-title {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+            
+            .counter {
+                gap: 10px;
+                max-width: 900px;
+            }
+            
+            .counter div {
+                padding: 12px 8px;
+            }
+            
+            .counter span {
+                font-size: 1.6rem;
+                margin-bottom: 5px;
+            }
+            
+            .counter p {
+                font-size: 0.9rem;
+            }
+            
+            .footer {
+                margin-top: 20px;
+                padding: 10px;
+                font-size: 0.8rem;
+            }
+        }
